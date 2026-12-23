@@ -108,3 +108,11 @@ DISTINCT  |	Elimina duplicati dal risultato
 LIKE	  | Cerca tramite pattern
 IN	      | Verifica appartenenza a un insieme
 AND	      | Combina condizioni
+
+
+- *DB CREDENZIALI*
+"server": "localhost",
+"port": 3306,
+"database": "community_db",
+"username": "root"
+"password": Casamaina.98
