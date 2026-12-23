@@ -1,6 +1,5 @@
 ### CREAZIONI TABELLE:
-
-# TABELLA USERS
+## TABELLA USERS
 - *TABELLA USERS*
 CREATE TABLE users (
     id INT AUTO_INCREMENT,
@@ -45,8 +44,9 @@ SELECT id, name, email
 FROM users
 WHERE name IN ('Luca', 'Marco');
 
-# ------------------------------------------------------------------ #
-# TABELLA COMMENTS
+
+# ---------------------------------------------------------------------------------------------- #
+## TABELLA COMMENTS
 - *TABELLA COMMENTS*
 CREATE TABLE comments (
     id INT AUTO_INCREMENT,
@@ -82,7 +82,6 @@ VALUES
 (4, 'Commento di Giulia'),
 (5, 'Commento di Francesca'),
 (5, 'Altro commento di Francesca'),
-
 (5, 'Terzo commento di Francesca');
 
 
@@ -95,7 +94,34 @@ SELECT user_id, body
 FROM comments
 
 
-# ------------------------------------------------------------------------------- #
+# ---------------------------------------------------------------------------------------------- #
+## CORRELAZIONI FRA TABELLE: 
+Tabella     |  Funzione  |     Relazione
+------------|------------|--------------------
+users	    | Utenti	 | Tabella principale
+comments    | Commenti	 | users
+posts	    | Articoli	 | users
+post_likes  | Like	     | users + posts
+
+
+In un database relazionale, le tabelle sono collegate tra loro attraverso relazioni che permettono di organizzare i dati, evitare duplicazioni e mantenere la coerenza delle informazioni.
+
+Il collegamento avviene principalmente tramite due elementi:
+- Primary Key (PK): identifica in modo univoco ogni record di una tabella.
+- Foreign Key (FK): collega una tabella a un'altra, facendo riferimento alla sua chiave primaria.
+Le principali tipologie di relazione sono:
+1. One-to-One (1:1): un record di una tabella è associato a un solo record di un'altra.
+2. One-to-Many (1:N): un record di una tabella può essere associato a più record di un'altra.
+3. Many-to-Many (N:M): più record di una tabella possono essere associati a più record di un'altra, generalmente attraverso una tabella intermedia.
+Esempio pratico – Database community_db:
+- users → comments: un utente può pubblicare più commenti.
+- users → posts: un utente può creare più articoli.
+- posts → post_likes: un articolo può ricevere più Like.
+- users → post_likes: un utente può mettere Like a più articoli.
+Le relazioni consentono quindi di interrogare più tabelle contemporaneamente attraverso operazioni SQL come JOIN, ottenendo informazioni complete e strutturate.
+
+
+# ---------------------------------------------------------------------------------------------- #
 ## TABELLA COMANDI:
 Comando   |	 Funzione
 ----------|-------------
